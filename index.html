@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Kelas XII PMP-A</title>
+
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://api.dicebear.com">
+    <link rel="preconnect" href="https://api.dicebear.com" crossorigin>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#130428',
+                            base: '#3A0CA3',
+                            light: '#7209B7',
+                            accent: '#F72585',
+                            soft: '#E0B1CB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased overflow-x-hidden flex flex-col min-h-screen bg-[#130428] text-white">
+
+    <nav class="fixed w-full z-50 nav-glass rounded-none transition-transform">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('beranda')">
+                    <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center text-xl font-bold shadow-[0_0_15px_rgba(247,37,133,0.45)]">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <span class="ml-3 font-bold text-lg md:text-xl tracking-wider text-white">XII <span class="text-brand-accent">PMP-A</span></span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" onclick="navigate('beranda'); return false;" class="nav-link active text-gray-300 hover:text-white px-3 py-2 text-sm font-medium" data-target="beranda">Beranda</a>
+                        <a href="#" onclick="navigate('anggota'); return false;" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium" data-target="anggota">Anggota</a>
+                        <a href="#" onclick="navigate('kegiatan'); return false;" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium" data-target="kegiatan">Kegiatan</a>
+                        <a href="#" onclick="navigate('prestasi'); return false;" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium" data-target="prestasi">Prestasi</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden absolute w-[92%] left-1/2 -translate-x-1/2 mt-3 bg-[#190734] border border-brand-light/40 rounded-2xl shadow-2xl p-3 origin-top z-50">
+            <div class="space-y-1">
+                <a href="#" onclick="navigate('beranda'); toggleMobileMenu(); return false;" data-target="beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-white bg-brand-accent/20 text-brand-accent transition-colors">Beranda</a>
+                <a href="#" onclick="navigate('anggota'); toggleMobileMenu(); return false;" data-target="anggota" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-brand-light/30 transition-colors">Anggota</a>
+                <a href="#" onclick="navigate('kegiatan'); toggleMobileMenu(); return false;" data-target="kegiatan" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-brand-light/30 transition-colors">Kegiatan</a>
+                <a href="#" onclick="navigate('prestasi'); toggleMobileMenu(); return false;" data-target="prestasi" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:text-white hover:bg-brand-light/30 transition-colors">Prestasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col relative z-0">
+        
+        <section id="beranda" class="page-section active flex-grow">
+            <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between text-center lg:text-left gap-10 mt-4 md:mt-8">
+                <div class="flex-1 animate-slide-up order-2 lg:order-1 w-full">
+                    <div class="inline-block px-4 py-1.5 rounded-full glass-panel text-brand-soft text-[10px] sm:text-xs md:text-sm font-semibold mb-6 border border-brand-accent/30">  
+                        Angkatan 63 - Teknik Pengolahan Migas & Petrokimia
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-4 md:mb-6">
+                        Selamat Datang di<br>
+                        <span class="text-brand-accent text-3xl sm:text-5xl md:text-6xl pb-2 block">Website Kelas Kami</span>
+                    </h1>
+                    <p class="text-gray-300 text-sm sm:text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Ini adalah portal resmi kelas kami. Tempat dimana kami membagikan memori, pencapaian, dan update terkini mengenai kegiatan kami selama menempuh pendidikan di SMK Migas Cepu.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full px-4 sm:px-0">
+                        <button onclick="navigate('kegiatan')" class="bg-brand-accent hover:bg-brand-light text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(247,37,133,0.5)] hover:shadow-[0_0_30px_rgba(114,9,183,0.7)] hover:-translate-y-1 w-full sm:w-auto text-sm md:text-base">
+                            Lihat Kegiatan
+                        </button>
+                        <button onclick="navigate('anggota')" class="glass-panel hover:bg-white/10 px-8 py-3.5 rounded-full font-semibold transition-all hover:-translate-y-1 w-full sm:w-auto text-sm md:text-base">
+                            Lihat Anggota
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 w-full max-w-[200px] sm:max-w-[260px] md:max-w-md animate-fade-in order-1 lg:order-2 mx-auto">
+                    <div class="relative w-full aspect-square rounded-full glass-panel flex items-center justify-center p-6 md:p-8 border border-brand-light/30 shadow-[0_0_40px_rgba(114,9,183,0.2)]">
+                        <div class="absolute w-3/4 h-3/4 bg-brand-accent rounded-full filter blur-xl opacity-25"></div>
+                        <i class="fas fa-oil-well text-7xl sm:text-8xl md:text-9xl text-white drop-shadow-[0_0_12px_rgba(255,255,255,0.4)] z-10"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 md:gap-6 mt-12 md:mt-16 animate-slide-up">
+                <div class="glass-panel p-3 sm:p-4 md:p-6 text-center rounded-xl md:rounded-2xl hover:bg-white/5 transition-colors flex flex-col justify-center items-center">
+                    <div class="text-xl sm:text-2xl md:text-3xl text-brand-accent mb-1"><i class="fas fa-users"></i></div>
+                    <div class="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-0.5">33</div>
+                    <div class="text-[10px] sm:text-xs md:text-sm text-brand-soft">Siswa Hebat</div>
+                </div>
+                <div class="glass-panel p-3 sm:p-4 md:p-6 text-center rounded-xl md:rounded-2xl hover:bg-white/5 transition-colors flex flex-col justify-center items-center">
+                    <div class="text-xl sm:text-2xl md:text-3xl text-brand-light mb-1"><i class="fas fa-trophy"></i></div>
+                    <div class="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-0.5">27</div>
+                    <div class="text-[10px] sm:text-xs md:text-sm text-brand-soft">Prestasi Diraih</div>
+                </div>
+                <div class="glass-panel p-3 sm:p-4 md:p-6 text-center rounded-xl md:rounded-2xl hover:bg-white/5 transition-colors flex flex-col justify-center items-center">
+                    <div class="text-xl sm:text-2xl md:text-3xl text-brand-accent mb-1"><i class="fas fa-building"></i></div>
+                    <div class="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-0.5">2</div>
+                    <div class="text-[10px] sm:text-xs md:text-sm text-brand-soft">Mitra Industri</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="anggota" class="page-section flex-grow">
+            <div class="text-center mb-8 md:mb-10 animate-slide-up">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 md:mb-3">Anggota <span class="text-brand-accent">Kelas</span></h2>
+                <p class="text-brand-soft text-xs sm:text-sm md:text-base max-w-2xl mx-auto px-2">Mengenal lebih dekat formasi keluarga besar kelas kita yang penuh dengan talenta dan keunikan masing-masing.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6" id="membersContainer">
+            </div>
+        </section>
+
+        <section id="kegiatan" class="page-section flex-grow">
+            <div class="text-center mb-8 md:mb-10 animate-slide-up">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 md:mb-3">Galeri <span class="text-brand-accent">Kegiatan</span></h2>
+                <p class="text-brand-soft text-xs sm:text-sm md:text-base max-w-2xl mx-auto px-2">Kumpulan memori dan dokumentasi visual dari setiap momen berharga yang telah kita jalani bersama.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7" id="kegiatanContainer">
+            </div>
+        </section>
+
+        <section id="prestasi" class="page-section flex-grow">
+            <div class="text-center mb-8 md:mb-10 animate-slide-up">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 md:mb-3">Papan <span class="text-brand-accent">Prestasi</span></h2>
+                <p class="text-brand-soft text-xs sm:text-sm md:text-base max-w-2xl mx-auto px-2">Jejak langkah kebanggaan kelas kami dalam berbagai kompetisi dan penghargaan.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-4 md:space-y-5" id="achievementsContainer">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-panel border-b-0 border-x-0 rounded-none mt-auto py-5 text-center text-brand-soft text-xs md:text-sm w-full">
+        <p>&copy; PetroVengers 63. Dibuat dengan <i class="fas fa-heart text-brand-accent mx-1"></i> oleh Tim Web Kelas.</p>
+    </footer>
+
+    <div id="galleryModal" class="fixed inset-0 z-[60] hidden flex-col opacity-0 transition-opacity duration-200">
+        <div class="absolute inset-0 bg-[#130428]/95"></div>
+        
+        <div class="relative z-10 w-full h-full flex flex-col max-w-7xl mx-auto">
+            <div class="flex justify-between items-center gap-3 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-brand-light/30 shrink-0">
+                <div class="min-w-0 pr-2">
+                    <h2 id="galleryTitle" class="text-lg sm:text-2xl md:text-3xl font-bold text-white leading-tight line-clamp-2">Judul Kegiatan</h2>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs sm:text-sm font-medium">
+                        <p id="galleryDate" class="text-brand-accent">
+                            <i class="far fa-calendar-alt mr-1.5"></i>Tanggal
+                        </p>
+                        <span id="galleryCount" class="text-brand-soft">
+                            <i class="fas fa-images mr-1"></i>0 Foto
+                        </span>
+                    </div>
+                </div>
+                <button onclick="closeGallery()" aria-label="Tutup galeri" class="w-10 h-10 md:w-11 md:h-11 shrink-0 rounded-full bg-white/10 hover:bg-brand-accent border border-white/20 text-white flex items-center justify-center transition-colors">
+                    <i class="fas fa-times text-lg md:text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex-grow overflow-y-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 custom-scrollbar overscroll-contain">
+                <div id="galleryPhotos" class="gallery-grid pb-8"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageViewerModal" onclick="closeImageViewer()" class="fixed inset-0 z-[90] hidden flex items-center justify-center opacity-0 transition-opacity duration-200 bg-black/95 cursor-zoom-out">
+        <button onclick="closeImageViewer()" aria-label="Tutup gambar" class="fixed top-4 right-4 md:top-6 md:right-6 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/15 hover:bg-brand-accent text-white flex items-center justify-center transition-colors z-50 cursor-pointer border border-white/20">
+            <i class="fas fa-times text-lg md:text-xl"></i>
+        </button>
+
+        <button id="viewerPrevBtn" onclick="event.stopPropagation(); navigateViewer(-1)" aria-label="Foto sebelumnya" class="hidden fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#130428]/80 hover:bg-brand-accent text-white items-center justify-center transition-colors z-50 border border-white/20">
+            <i class="fas fa-chevron-left text-base md:text-lg"></i>
+        </button>
+
+        <button id="viewerNextBtn" onclick="event.stopPropagation(); navigateViewer(1)" aria-label="Foto berikutnya" class="hidden fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#130428]/80 hover:bg-brand-accent text-white items-center justify-center transition-colors z-50 border border-white/20">
+            <i class="fas fa-chevron-right text-base md:text-lg"></i>
+        </button>
+
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl max-h-[82vh] md:max-h-[88vh] w-[92%] md:w-[86%] mx-auto transform scale-95 transition-transform duration-200 flex flex-col items-center justify-center cursor-default" id="imageViewerContent">
+            <div id="viewerLoader" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-10 h-10 rounded-full border-4 border-brand-light/40 border-t-brand-accent animate-spin"></div>
+            </div>
+            <img id="viewerImage" src="" class="max-w-full max-h-[78vh] md:max-h-[84vh] object-contain rounded-xl shadow-2xl transition-opacity duration-200" alt="Enlarged Photo">
+            <div id="viewerCounter" class="hidden mt-3 px-3 py-1 rounded-full bg-[#190734] border border-white/15 text-xs text-brand-soft font-medium"></div>
+        </div>
+    </div>
+
+<!-- Modal Detail Prestasi -->
+    <div id="achievementDetailModal" class="fixed inset-0 z-[80] hidden flex items-center justify-center opacity-0 transition-opacity duration-200">
+        <div class="absolute inset-0 bg-[#130428]/95" onclick="closeAchievementDetail()"></div>
+        <div class="relative z-10 w-[92%] max-w-lg glass-panel p-5 sm:p-6 md:p-8 rounded-3xl shadow-2xl transform scale-95 transition-transform duration-200 max-h-[85vh] overflow-y-auto custom-scrollbar" id="achievementDetailContent">
+            <button onclick="closeAchievementDetail()" aria-label="Tutup detail prestasi" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-brand-accent text-white flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="achievementDetailIcon" class="w-16 h-16 mx-auto rounded-full bg-white/10 flex items-center justify-center border border-white/20 mb-4">
+                <!-- Icon or Image will be injected here -->
+            </div>
+            <h3 id="achievementDetailTitle" class="text-lg sm:text-xl md:text-2xl font-bold text-center text-white mb-2">Judul Prestasi</h3>
+            <div class="flex items-center justify-center gap-2 text-brand-soft text-xs md:text-sm mb-4 font-medium">
+                <i class="far fa-calendar-alt"></i> <span id="achievementDetailDate">Tanggal</span>
+            </div>
+            <p id="achievementDetailDesc" class="text-gray-300 text-sm md:text-base text-center leading-relaxed mb-6">Deskripsi</p>
+            <div class="border-t border-white/10 pt-4 text-center">
+                <p class="text-xs text-brand-soft mb-1 uppercase tracking-wider">Diraih Oleh:</p>
+                <p id="achievementDetailOwner" class="font-bold text-brand-accent text-sm md:text-lg">Nama Siswa</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Anggota -->
+    <div id="memberDetailModal" class="fixed inset-0 z-[80] hidden flex items-center justify-center opacity-0 transition-opacity duration-200">
+        <div class="absolute inset-0 bg-[#130428]/95" onclick="closeMemberDetail()"></div>
+        <div class="relative z-10 w-[92%] max-w-md glass-panel p-5 sm:p-6 md:p-8 rounded-3xl shadow-2xl transform scale-95 transition-transform duration-200 max-h-[82vh] overflow-y-auto custom-scrollbar" id="memberDetailContent">
+            <button onclick="closeMemberDetail()" aria-label="Tutup detail anggota" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-brand-accent text-white flex items-center justify-center transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="memberDetailAvatar" src="" alt="Avatar" class="w-24 h-24 md:w-28 md:h-28 rounded-full mx-auto mb-4 border-4 border-brand-accent shadow-[0_0_20px_rgba(247,37,133,0.3)]">
+            <h3 id="memberDetailName" class="text-lg sm:text-xl md:text-2xl font-bold text-center text-white mb-1">Nama Lengkap</h3>
+            <p id="memberDetailRole" class="text-brand-soft text-center text-sm font-medium mb-4">Peran</p>
+            
+            <div class="flex justify-center mb-6">
+                <div class="bg-white/5 border border-white/10 rounded-xl px-4 py-2 text-center">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-wider">No. Absen</p>
+                    <p id="memberDetailAbsen" class="text-xl font-bold text-brand-light">00</p>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4">
+                <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fas fa-award text-brand-accent"></i> Prestasi & Pencapaian
+                </h4>
+                <ul id="memberDetailAchievements" class="space-y-2 text-sm text-gray-300">
+                    <!-- Achievements will be listed here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
