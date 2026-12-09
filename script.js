@@ -480,12 +480,22 @@ const achievementData = [
         color: "text-brand-accent",
     },
     {
+        year: "2 Mei 2025",
+        title: "Juara 1 Fashion Show dalam Rangka Memperingati Hari Pahlaman Nasional 2025",
+        desc: "Kelas kami berhasil meraih Juara 1 dalam Fashion Show dalam rangka memperingati Hari Pahlawan Nasional 2025, menunjukkan kreativitas dan keahlian dalam menampilkan busana yang memukau.",
+        owner: "Afria Nu Seha, Samuel Victorio",
+        icon: "fa-medal",
+        color: "text-brand-accent",
+        image: "data/prestasi/fashion 2/1.webp"
+    },
+    {
         year: "2 Maret 2025",
         title: "Juara 1 Umum National Science Odyssey (NSO) PAI 2025",
         desc: "Salah satu anggota kelas kami berhasil meraih Juara 1 Umum dalam National Science Odyssey (NSO) PAI 2025, menunjukkan kemampuan akademik dan pemahaman agama yang luar biasa.",
         owner: "Myesha Nafeeza",
         icon: "fa-medal",
         color: "text-brand-accent",
+        image: "data/prestasi/agama/1.webp"
     },
     {
         year: "17 Februari 2025",
@@ -504,6 +514,15 @@ const achievementData = [
         icon: "fa-music",
         color: "text-brand-accent",
         image: "data/prestasi/band/1.webp"
+    },
+    {
+        year: "25 Agustus 2024",
+        title: "Juara 3 Karate Kyokushin Tingkat Nasional 2024",
+        desc: "Salah satu anggota kelas kami berhasil meraih Juara 3 dalam Kejuaraan Karate Kyokushin Tingkat Nasional 2024, menunjukkan kemampuan bela diri dan disiplin yang luar biasa.",
+        owner: "Samuel Victorio",
+        icon: "fa-medal",
+        color: "text-brand-accent",
+        image: "data/prestasi/karate/1.webp"
     },
 ];
 
