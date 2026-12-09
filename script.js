@@ -768,7 +768,15 @@ function preloadImage(src) {
     img.src = src;
 }
 
+function updateAchievementCount() {
+    const countEl = document.getElementById('achievementCount');
+    if (countEl) {
+        countEl.innerText = achievementData.length;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    updateAchievementCount();
     document.addEventListener('click', (event) => {
         const mobileMenu = document.getElementById('mobileMenu');
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -1066,6 +1074,7 @@ function closeImageViewer() {
 }
 
 function renderAchievements() {
+    updateAchievementCount();
     const container = document.getElementById('achievementsContainer');
     container.innerHTML = achievementData.map((ach, index) => {
         const delay = Math.min(index * 0.025, 0.2);
