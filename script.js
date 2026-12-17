@@ -263,6 +263,15 @@ const achievementData = [
         image: "data/prestasi/its/1.jpeg"
     },
     {
+        year: "12 Oktober 2026",
+        title: "Juara 2 Aramco JA WE Challenge 2026",
+        desc: "Salah satu anggota dari kelas kami berhasil meraih Juara 2 dalam Aramco JA WE Challenge 2026, menunjukkan kemampuan akademik dan pemahaman bisnis yang luar biasa. Untuk selanjutnya, Alvian akan mewakili SMK Migas Cepu pada tahap Internasional di Singapura.",
+        owner: "Alvian Zaki De Azzuri",
+        icon: "fa-medal",
+        color: "text-brand-accent",
+        image: "data/prestasi/sg/1.jpeg"
+    },
+    {
         year: "22 Juni 2026",
         title: "Juara 3 Tournament Mobile Legends Piala Kapolres Blora 2026",
         desc: "Salah satu anggota kelas kami berhasil meraih Juara 3 dalam Tournament Mobile Legends Piala Kapolres Blora 2026 dalam rangka Hari Bayangkara ke-80 Polri, menunjukkan kekompakan dan strategi yang solid di medan pertempuran virtual.",
